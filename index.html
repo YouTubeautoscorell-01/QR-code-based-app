@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b1e">
+  <title>Royal Restaurant Ordering</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="crown">♛</div>
+    <div>
+      <h1>ROYAL <span>RESTAURANT</span></h1>
+      <small>PREMIUM DINING EXPERIENCE</small>
+    </div>
+  </div>
+  <button class="header-cart" onclick="openCart()">
+    🛒 <span id="headerCount">0</span>
+  </button>
+</header>
+
+<!-- TABLE NUMBER SCREEN -->
+<section id="tableScreen" class="table-screen">
+  <div class="table-card">
+    <div class="large-crown">♛</div>
+    <h2>Welcome to<br><span>Royal Restaurant</span></h2>
+    <p>Enter your table number to explore our menu.</p>
+
+    <div class="table-input-box">
+      <span>♟</span>
+      <input id="tableInput" type="number"
+        min="1" max="200" placeholder="Enter Table Number">
+    </div>
+
+    <button class="gold-btn big-btn" onclick="confirmTable()">
+      CONFIRM TABLE <span>➜</span>
+    </button>
+    <p class="secure-text">✦ Enjoy Your Dining Experience ✦</p>
+  </div>
+</section>
+
+<!-- MAIN MENU -->
+<main id="mainApp" class="hidden">
+
+  <section class="welcome-banner">
+    <div>
+      <span class="tag">WELCOME TO ROYAL DINING</span>
+      <h2>Delicious Food.<br><span>Great Mood.</span></h2>
+      <p>Table Number: <b id="activeTable">--</b></p>
+    </div>
+    <div class="banner-icon">♛</div>
+  </section>
+
+  <section class="menu-section">
+    <div class="section-title">
+      <div>
+        <span class="tag">OUR SPECIALITIES</span>
+        <h2>Explore Menu</h2>
+      </div>
+      <span class="open-label">● OPEN</span>
+    </div>
+
+    <div class="category-list" id="categoryList">
+      <button class="cat-btn active" data-category="All">All</button>
+      <button class="cat-btn" data-category="Burger">🍔 Burger</button>
+      <button class="cat-btn" data-category="Pizza">🍕 Pizza</button>
+      <button class="cat-btn" data-category="Drinks">🥤 Drinks</button>
+      <button class="cat-btn" data-category="Dessert">🍰 Dessert</button>
+    </div>
+
+    <div class="food-grid" id="foodGrid"></div>
+  </section>
+</main>
+
+<!-- FIXED VIEW CART -->
+<div id="bottomCart" class="bottom-cart hidden">
+  <div class="bottom-cart-info">
+    <span id="bottomCount">0 ITEMS</span>
+    <b id="bottomTotal">₹0</b>
+  </div>
+  <button onclick="openCart()" class="view-cart-btn">
+    VIEW CART 🛒 <span>➜</span>
+  </button>
+</div>
+
+<!-- CART DRAWER -->
+<div id="cartOverlay" class="overlay" onclick="closeCart()"></div>
+
+<aside id="cartDrawer" class="cart-drawer">
+  <div class="drawer-heading">
+    <div>
+      <span class="tag">YOUR SELECTION</span>
+      <h2>Your Cart 🛒</h2>
+    </div>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+
+  <div id="cartItems" class="cart-items"></div>
+
+  <div class="cart-summary">
+    <div class="summary-row">
+      <span>Items</span>
+      <b id="summaryCount">0</b>
+    </div>
+    <div class="summary-row">
+      <span>Subtotal</span>
+      <b id="summarySubtotal">₹0</b>
+    </div>
+    <div class="summary-row total-row">
+      <span>Total Amount</span>
+      <b id="summaryTotal">₹0</b>
+    </div>
+    <button class="purple-btn" onclick="closeCart()">
+      ✎ EDIT ORDER
+    </button>
+    <button class="green-btn" onclick="goCheckout()">
+      PROCEED TO CHECKOUT ➜
+    </button>
+  </div>
+</aside>
+
+<!-- CHECKOUT -->
+<section id="checkoutScreen" class="checkout-screen hidden">
+  <div class="checkout-card">
+    <button class="back-btn" onclick="backToCart()">← Back to Cart</button>
+
+    <div class="large-crown">♛</div>
+    <h2>Place Your Order</h2>
+    <p>Table Number: <b id="checkoutTable">--</b></p>
+
+    <label for="customerPhone">Customer Mobile Number</label>
+    <input id="customerPhone" type="tel"
+      inputmode="numeric" maxlength="10"
+      placeholder="Enter 10 digit mobile number">
+
+    <label for="orderNote">Special Instructions (Optional)</label>
+    <textarea id="orderNote"
+      placeholder="e.g. Less spicy, extra cheese..."></textarea>
+
+    <div class="checkout-summary">
+      <div class="summary-row">
+        <span>Total Items</span>
+        <b id="checkoutCount">0</b>
+      </div>
+      <div class="summary-row total-row">
+        <span>Total Amount</span>
+        <b id="checkoutTotal">₹0</b>
+      </div>
+    </div>
+
+    <button class="green-btn whatsapp-btn" onclick="placeOrder()">
+      <span>◉</span> PLACE ORDER ON WHATSAPP
+    </button>
+    <p class="small-note">
+      WhatsApp will open with your complete order message.
+      You must press Send to deliver it.
+    </p>
+  </div>
+</section>
+
+<div id="toast" class="toast"></div>
+
+<footer>
+  <div class="crown">♛</div>
+  <h3>ROYAL RESTAURANT</h3>
+  <p>Thank you for choosing us ❤️</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+  </html>
+        
