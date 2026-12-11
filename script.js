@@ -22,7 +22,7 @@ const foods = [
     category: "Burger",
     price: 179,
     description: "Loaded cheese and grilled burger.",
-    image: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=600"
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnY5hG51JtHAfTvy0QCG6K49BtqWP6l9pbMv5y4Wq5XuawFOBWyfWdEXSV&s=10"
   },
   {
     id: 3,
